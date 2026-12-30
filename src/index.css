@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-vela-bg: #090C11;
+  --color-vela-bg-secondary: #0D1018;
+  --color-vela-surface: #111522;
+  --color-vela-surface-elevated: #151929;
+  --color-vela-surface-hover: #1B2033;
+  --color-vela-accent: #5538FF;
+  --color-vela-accent-hover: #4628EE;
+  --color-vela-accent-active: #3C1DD8;
+  --color-vela-accent-secondary: #7168FF;
+  --color-vela-accent-text: #8C85FF;
+  --color-vela-accent-tertiary: #A66BFF;
+  --color-vela-text: #F3F1FA;
+  --color-vela-text-secondary: #91A9C8;
+  --color-vela-text-muted: #7792B3;
+  --color-vela-border: #202534;
+  --color-vela-border-active: #30285F;
+}
+
+:root {
+  --vela-bg: #090C11;
+  --vela-bg-secondary: #0D1018;
+  --vela-surface: #111522;
+  --vela-surface-elevated: #151929;
+  --vela-surface-hover: #1B2033;
+  --vela-accent: #5538FF;
+  --vela-accent-hover: #4628EE;
+  --vela-accent-active: #3C1DD8;
+  --vela-accent-secondary: #7168FF;
+  --vela-accent-text: #8C85FF;
+  --vela-accent-tertiary: #A66BFF;
+  --vela-text: #F3F1FA;
+  --vela-text-secondary: #91A9C8;
+  --vela-text-muted: #7792B3;
+  --vela-border: #202534;
+  --vela-border-active: #30285F;
+}
+
+/* Custom scrollbar matching desktop VELA reader */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vela-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vela-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vela-border-active);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: var(--vela-text);
+}
+
+.vela-hero-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #050505;
+}
+
+.vela-hero-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vela-accent-text);
+  outline-offset: 2px;
+}
+
+/* Restrained modal enter transition */
+@keyframes vela-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vela-dialog-panel {
+  animation: vela-dialog-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vela-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.vela-dialog-backdrop {
+  animation: vela-backdrop-in 140ms ease-out;
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

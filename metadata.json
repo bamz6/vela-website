@@ -1,0 +1,8 @@
+{
+  "name": "VELA — Desktop PDF Reader",
+  "description": "An immersive, distraction-free desktop PDF reader crafted for focus, speed, and typography on Windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
