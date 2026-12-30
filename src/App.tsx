@@ -1,13 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { VelaHeader } from './components/VelaHeader';
 import { VelaHero } from './components/VelaHero';
 import { VelaFeatures } from './components/VelaFeatures';
 import { VelaDownloadSection } from './components/VelaDownloadSection';
 import { VelaPhilosophy } from './components/VelaPhilosophy';
 import { VelaFooter } from './components/VelaFooter';
-import { VelaDownloadModal } from './components/VelaDownloadModal';
-import { ShortcutsModal } from './components/ShortcutsModal';
 import { VELA_RELEASE, hasVerifiedDownload, triggerDirectDownload } from './config/release';
+
+const VelaDownloadModal = lazy(() =>
+  import('./components/VelaDownloadModal').then((m) => ({ default: m.VelaDownloadModal }))
+);
+const ShortcutsModal = lazy(() =>
+  import('./components/ShortcutsModal').then((m) => ({ default: m.ShortcutsModal }))
+);
 
 export default function App() {
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
@@ -81,8 +86,14 @@ export default function App() {
 
       <VelaFooter onOpenShortcuts={openShortcutsModal} />
 
-      <VelaDownloadModal isOpen={isDownloadModalOpen} onClose={closeModals} />
-      <ShortcutsModal isOpen={isShortcutsModalOpen} onClose={closeModals} />
+      <Suspense fallback={null}>
+        {isDownloadModalOpen && (
+          <VelaDownloadModal isOpen={isDownloadModalOpen} onClose={closeModals} />
+        )}
+        {isShortcutsModalOpen && (
+          <ShortcutsModal isOpen={isShortcutsModalOpen} onClose={closeModals} />
+        )}
+      </Suspense>
     </div>
   );
 }

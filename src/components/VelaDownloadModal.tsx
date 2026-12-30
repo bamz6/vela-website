@@ -1,5 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { VELA_RELEASE, hasConfiguredDownloadUrl, hasVerifiedDownload } from '../config/release';
+import {
+  VELA_RELEASE,
+  formatExactBytes,
+  hasConfiguredDownloadUrl,
+  hasVerifiedDownload,
+} from '../config/release';
 import { VelaIcon } from './VelaBrand';
 import {
   Download,
@@ -103,10 +108,22 @@ export const VelaDownloadModal: React.FC<VelaDownloadModalProps> = ({ isOpen, on
                 <p className="text-sm text-vela-text-secondary leading-relaxed">
                   {VELA_RELEASE.platform}
                 </p>
-                {(VELA_RELEASE.installerSize || VELA_RELEASE.releaseDate) && (
+                {(VELA_RELEASE.installerSize || VELA_RELEASE.installerSizeBytes || VELA_RELEASE.releaseDate) && (
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-vela-text-muted pt-1">
                     {VELA_RELEASE.installerSize && (
-                      <span className="tabular-nums">{VELA_RELEASE.installerSize}</span>
+                      <span
+                        className="tabular-nums"
+                        title={
+                          VELA_RELEASE.installerSizeBytes
+                            ? formatExactBytes(VELA_RELEASE.installerSizeBytes)
+                            : undefined
+                        }
+                      >
+                        {VELA_RELEASE.installerSize}
+                        {VELA_RELEASE.installerSizeBytes
+                          ? ` (${formatExactBytes(VELA_RELEASE.installerSizeBytes)})`
+                          : ''}
+                      </span>
                     )}
                     {VELA_RELEASE.installerSize && VELA_RELEASE.releaseDate && (
                       <span aria-hidden="true" className="text-vela-border">·</span>

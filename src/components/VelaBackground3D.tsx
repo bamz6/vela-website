@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { initVelaBookScene } from '../scene/velaBookScene';
+import type { VelaBookSceneController } from '../scene/velaBookScene';
 
 /** Lightweight vector fallback shown only if WebGL is unavailable on a device. */
 const BookSvgFallback: React.FC = () => (
@@ -49,22 +49,54 @@ const BookSvgFallback: React.FC = () => (
 export const VelaBackground3D: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [fallbackActive, setFallbackActive] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
+    let cancelled = false;
+    let controller: VelaBookSceneController | null = null;
+    let initSceneFn: ((el: HTMLElement, reducedMotion: boolean) => VelaBookSceneController | null) | null = null;
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let controller = initVelaBookScene(container, motionQuery.matches);
-    if (!controller) {
-      setFallbackActive(true);
-      return;
+
+    const mountScene = async () => {
+      try {
+        const mod = await import('../scene/velaBookScene');
+        if (cancelled) return;
+        initSceneFn = mod.initVelaBookScene;
+        controller = initSceneFn(container, motionQuery.matches);
+        if (!controller) {
+          setFallbackActive(true);
+        } else {
+          setSceneReady(true);
+        }
+      } catch {
+        if (!cancelled) {
+          setFallbackActive(true);
+        }
+      }
+    };
+
+    // Defer Three.js chunk download until after first paint so headline and CTAs render immediately
+    let idleId: number | null = null;
+    let timerId: number | null = null;
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(() => {
+        void mountScene();
+      }, { timeout: 250 });
+    } else {
+      timerId = window.setTimeout(() => {
+        void mountScene();
+      }, 16);
     }
 
     const handleMotionChange = (e: MediaQueryListEvent) => {
+      if (!initSceneFn) return;
       controller?.dispose();
-      controller = initVelaBookScene(container, e.matches);
+      controller = initSceneFn(container, e.matches);
       if (!controller) {
+        setSceneReady(false);
         setFallbackActive(true);
       }
     };
@@ -74,6 +106,13 @@ export const VelaBackground3D: React.FC = () => {
     }
 
     return () => {
+      cancelled = true;
+      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
       if (typeof motionQuery.removeEventListener === 'function') {
         motionQuery.removeEventListener('change', handleMotionChange);
       }
@@ -82,7 +121,12 @@ export const VelaBackground3D: React.FC = () => {
   }, []);
 
   return (
-    <div id="vela-3d-bg" ref={mountRef} className="vela-hero-3d" aria-hidden="true">
+    <div
+      id="vela-3d-bg"
+      ref={mountRef}
+      className={`vela-hero-3d transition-opacity duration-500 ${sceneReady || fallbackActive ? 'opacity-100' : 'opacity-0'}`}
+      aria-hidden="true"
+    >
       {fallbackActive && <BookSvgFallback />}
     </div>
   );

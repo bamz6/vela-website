@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { VELA_RELEASE, hasConfiguredDownloadUrl, hasVerifiedDownload } from '../config/release';
+import {
+  VELA_RELEASE,
+  formatExactBytes,
+  hasConfiguredDownloadUrl,
+  hasVerifiedDownload,
+} from '../config/release';
 import {
   Download,
   Check,
@@ -76,7 +81,19 @@ export const VelaDownloadSection: React.FC = () => {
                 {VELA_RELEASE.installerSize && (
                   <>
                     <span aria-hidden="true" className="text-vela-border">·</span>
-                    <span className="tabular-nums">{VELA_RELEASE.installerSize}</span>
+                    <span
+                      className="tabular-nums"
+                      title={
+                        VELA_RELEASE.installerSizeBytes
+                          ? formatExactBytes(VELA_RELEASE.installerSizeBytes)
+                          : undefined
+                      }
+                    >
+                      {VELA_RELEASE.installerSize}
+                      {VELA_RELEASE.installerSizeBytes
+                        ? ` (${formatExactBytes(VELA_RELEASE.installerSizeBytes)})`
+                        : ''}
+                    </span>
                   </>
                 )}
                 {!VELA_RELEASE.version && (

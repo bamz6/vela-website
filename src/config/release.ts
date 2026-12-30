@@ -11,7 +11,9 @@ export interface ReleaseConfig {
   installerVerified: boolean;
   /** Display name of the installer file, e.g. "VELA-Setup.exe". */
   installerName: string | null;
-  /** Verified installer size string, e.g. "42.8 MB". Leave null until verified. */
+  /** Verified installer size in exact bytes. Leave null until verified. */
+  installerSizeBytes: number | null;
+  /** Human-readable installer size label, e.g. "112.6 MB". Leave null until verified. */
   installerSize: string | null;
   /** Direct URL to a portable ZIP archive, if offered. */
   portableUrl: string | null;
@@ -45,25 +47,30 @@ export interface ReleaseConfig {
  */
 export const VELA_RELEASE: ReleaseConfig = {
   version: '1.0.0',
-  releaseDate: 'December 2026',
+  releaseDate: null,
   platform: 'Windows 10 / 11 (64-bit)',
   installerUrl: 'https://github.com/bamz6/vela-downloads/releases/latest/download/VELA-Setup.exe',
   installerVerified: true,
   installerName: 'VELA-Setup.exe',
-  installerSize: '112.63 MB',
+  installerSizeBytes: 118096702,
+  installerSize: '112.6 MB',
   portableUrl: null,
   portableSize: null,
   sha256: 'c59a6e27c963d860501d90b19aba5ef5f2268e5d0a12767ec20040e39d2afe89',
-  githubReleasesUrl: 'https://github.com/bamz6/vela-downloads/releases/latest',
+  githubReleasesUrl: 'https://github.com/bamz6/vela-downloads/releases',
   license: null,
   requirements: {
     os: 'Windows 10 or Windows 11',
     architecture: '64-bit (x64)',
-    memory: 'To be confirmed with first release',
-    storage: 'To be confirmed with first release',
+    memory: 'Awaiting confirmation',
+    storage: 'Awaiting confirmation',
   },
   releaseNotes: [],
 };
+
+export function formatExactBytes(bytes: number): string {
+  return `${bytes.toLocaleString('en-US')} bytes`;
+}
 
 export function hasConfiguredDownloadUrl(config: ReleaseConfig = VELA_RELEASE): boolean {
   if (!config.installerUrl) return false;

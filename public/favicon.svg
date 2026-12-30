@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#111522" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="#202534" stroke-width="1" />
+  <path d="M8 24 L16 7 L24 24 L16 21 Z" fill="url(#vela-grad-main)" />
+  <path d="M16 7 L24 24 L16 21 Z" fill="url(#vela-grad-accent)" opacity="0.9" />
+  <line x1="16" y1="7" x2="16" y2="21" stroke="#F3F1FA" stroke-width="0.75" stroke-opacity="0.4" />
+  <defs>
+    <linearGradient id="vela-grad-main" x1="8" y1="7" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5538FF" />
+      <stop offset="1" stop-color="#30285F" />
+    </linearGradient>
+    <linearGradient id="vela-grad-accent" x1="16" y1="7" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7168FF" />
+      <stop offset="1" stop-color="#5538FF" />
+    </linearGradient>
+  </defs>
+</svg>
