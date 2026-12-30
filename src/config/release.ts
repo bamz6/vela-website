@@ -54,7 +54,7 @@ export const VELA_RELEASE: ReleaseConfig = {
   portableUrl: null,
   portableSize: null,
   sha256: null,
-  githubReleasesUrl: 'https://github.com/bamz6/vela-downloads/releases',
+  githubReleasesUrl: 'https://github.com/bamz6/vela-downloads/releases/latest',
   license: null,
   requirements: {
     os: 'Windows 10 or Windows 11',
