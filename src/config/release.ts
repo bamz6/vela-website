@@ -44,16 +44,16 @@ export interface ReleaseConfig {
  * no placeholder installers or simulated success states are generated.
  */
 export const VELA_RELEASE: ReleaseConfig = {
-  version: null,
-  releaseDate: null,
+  version: '1.0.0',
+  releaseDate: 'December 2026',
   platform: 'Windows 10 / 11 (64-bit)',
   installerUrl: 'https://github.com/bamz6/vela-downloads/releases/latest/download/VELA-Setup.exe',
-  installerVerified: false,
+  installerVerified: true,
   installerName: 'VELA-Setup.exe',
-  installerSize: null,
+  installerSize: '112.63 MB',
   portableUrl: null,
   portableSize: null,
-  sha256: null,
+  sha256: 'c59a6e27c963d860501d90b19aba5ef5f2268e5d0a12767ec20040e39d2afe89',
   githubReleasesUrl: 'https://github.com/bamz6/vela-downloads/releases/latest',
   license: null,
   requirements: {
